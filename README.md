@@ -1,75 +1,86 @@
-# React + TypeScript + Vite
+# Frontend Mentor - Multi-step form solution
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a solution to the [Multi-step form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ).
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### The Challenge
 
-## React Compiler
+Users should be able to:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Complete each step of the sequence
+* Go back to a previous step to update their selections
+* See a summary of their selections on the final step and confirm their order
+* View the optimal layout for the interface depending on their device's screen size
+* See hover and focus states for all interactive elements on the page
+* Receive form validation messages if:
+  * A field has been missed
+  * The email address is not formatted correctly
+  * A step is submitted, but no selection has been made
 
-## Expanding the ESLint configuration
+### Features Implemented
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **4-Step Interactive Flow:** Personal info, plan selection (with monthly/yearly billing toggle), add-ons selection, and a dynamic summary view.
+* **Smooth Animations:** Fluid step transitions and interactive UI feedback powered by Framer Motion.
+* **Centralized State Management:** Built with React Context API and `useReducer` to manage active steps, form data, billing period, and validation errors predictably.
+* **Persistent Progress:** Automatically saves form inputs, active step, and billing cycle preferences to `localStorage` so progress isn't lost on refresh.
+* **Step-by-Step Validation:** Validates required fields, email format, and phone number format before allowing progression to the next step.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Built With
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* **React** – Component-based UI and state management (`Context API`, `useReducer`, `useState`, `useEffect`)
+* **TypeScript** – Static typing for form data, reducer actions, context contracts, and validation helpers
+* **Tailwind CSS** – Utility-first styling and responsive mobile-first layout
+* **Framer Motion** – Smooth step transitions and micro-interactions
+* **Lucide React** – Clean, consistent UI icons
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
 
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+Multi-Step-Form/
+└── src/
+    ├── components/     # Step views, sidebar navigation, summary, and UI elements
+    ├── context/        # StepProvider with Context API + useReducer state management
+    ├── utils/          # TypeScript types and step validation logic
+    └── App.tsx         # Main application layout and step orchestration
 ```
+
+## Getting Started
+
+### Prerequisites
+
+* Node.js (v18+ recommended)
+* npm (or your preferred package manager)
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/AbdulRahman-Kreit/Multi-Step-Form.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Multi-Step-Form
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## What I Learned
+
+* Structuring multi-step form state cleanly with `useReducer` and React Context without over-engineering external form libraries for a focused 4-step workflow.
+* Keeping validation logic decoupled in pure TypeScript helper functions so reducer transitions remain predictable and easy to maintain.
+* Enhancing multi-step transitions and interactive UI states with Framer Motion.
+* Persisting multi-step state safely to `localStorage` with fallback handling.
