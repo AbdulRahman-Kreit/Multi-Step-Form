@@ -20,7 +20,7 @@ type State = {
 }
 
 const initialState: State = {
-    activeStep: 3,
+    activeStep: 1,
     formData: initialFormData,
     errors: {},
 }
